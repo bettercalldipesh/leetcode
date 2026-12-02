@@ -1,21 +1,25 @@
 class Solution {
 public:
     int firstMissingPositive(vector<int>& nums) {
-        sort(nums.begin(),nums.end());
         int n = nums.size();
-        int expected = 1;
 
-        for(int i=0; i<n; i++){
-            if(nums[i] <= 0) continue;
+        // Step 1: Place numbers at their correct indices
+        for(int i = 0; i < n; i++) {
 
-            if(nums[i] == expected){
-                expected++;
-            }
+            while(nums[i] >= 1 && nums[i] <= n &&
+                  nums[i] != nums[nums[i] - 1]) {
 
-            if(nums[i] > expected){
-                return expected;
+                swap(nums[i], nums[nums[i] - 1]);
             }
         }
-        return expected;
+
+        // Step 2: Find the first missing positive
+        for(int i = 0; i < n; i++) {
+            if(nums[i] != i + 1) {
+                return i + 1;
+            }
+        }
+
+        return n + 1;
     }
 };
